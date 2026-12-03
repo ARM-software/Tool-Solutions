@@ -28,6 +28,10 @@ RUN test "$(arch)" = "aarch64"
 # Install OS dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 
+# Upgrade system pip and its ensurepip seed before creating the application venv.
+RUN --mount=type=bind,source=upgrade-pip.py,target=/tmp/upgrade-pip.py \
+    python3 /tmp/upgrade-pip.py
+
 # Create user
 RUN set -eux && id "$DOCKER_USER" >/dev/null 2>&1 || useradd --create-home -s /bin/bash "$DOCKER_USER"
 
@@ -72,8 +76,11 @@ FROM ${DOCKER_IMAGE_MIRROR}${BASE_IMAGE}
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DOCKER_USER=debian
 
+# Upgrade the final base's pip without adding a filesystem layer.
 # Runtime OS bits + UI
-RUN set -eux && \
+RUN --mount=type=bind,source=upgrade-pip.py,target=/tmp/upgrade-pip.py \
+    set -eux && \
+    python3 /tmp/upgrade-pip.py && \
     if ! id "$DOCKER_USER" >/dev/null 2>&1; then useradd --create-home -s /bin/bash "$DOCKER_USER"; fi && \
     echo '[ -n "$TERM" -a -r "$HOME/welcome.txt" ] && cat "$HOME/welcome.txt"' >> /etc/bash.bashrc && \
     echo 'export PATH="$HOME/.local/bin:$HOME/.venv/bin:$PATH"' >> /etc/bash.bashrc
