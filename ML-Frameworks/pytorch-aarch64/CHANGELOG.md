@@ -46,6 +46,7 @@ where `YY` is the year, and `MM` the month of the increment.
  - Disables the redundant ideep update from PyTorch [PR #184372](https://github.com/pytorch/pytorch/pull/184372), since `IDEEP_HASH` and `ONEDNN_HASH` explicitly select the dependency revisions.
 
 ### Fixed
+ - Upgrades system pip, the application virtual environment, and the ensurepip seed to 26.2.2 for [CVE-2026-133949](https://nvd.nist.gov/vuln/detail/cve-2026-133949).
  - Preserves copy-on-write storage for read-only oneDNN Linear weights and biases with [PR #206798](https://github.com/pytorch/pytorch/pull/206798), fixing the regression introduced by PyTorch [PR #196435](https://github.com/pytorch/pytorch/pull/196435).
  - Fixes oneDNN GELU backward failures with zero-stride gradients from `sum().backward()` by applying PyTorch [PR #206684](https://github.com/pytorch/pytorch/pull/206684).
 
