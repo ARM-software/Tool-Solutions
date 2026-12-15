@@ -21,7 +21,18 @@ where `YY` is the year, and `MM` the month of the increment.
 
 ### Fixed
 
-## [r26.12] 2026-12-11
+## [r26.12.1] 2026-12-16
+
+### Added
+
+### Changed
+
+### Removed
+
+### Fixed
+ - Fixes PyTorch AArch64 image builds by downloading the pinned `torchvision` 0.30.0.dev20261007 CPU wheel directly and verifying its SHA-256 checksum.
+
+## [r26.12] 2026-12-16
 
 ### Added
 

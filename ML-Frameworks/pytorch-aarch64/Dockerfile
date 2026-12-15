@@ -15,10 +15,11 @@ FROM ${DOCKER_IMAGE_MIRROR}${BASE_IMAGE} AS workshop
 ARG TORCH_WHEEL
 ARG TORCHAO_NIGHTLY
 ARG TORCHVISION_NIGHTLY
+ARG TORCHVISION_NIGHTLY_SHA256
 
 # Make sure build args are provided
 RUN test -n "${TORCH_WHEEL}"
-RUN test -n "${TORCHAO_NIGHTLY}" && test -n "${TORCHVISION_NIGHTLY}"
+RUN test -n "${TORCHAO_NIGHTLY}" && test -n "${TORCHVISION_NIGHTLY}" && test -n "${TORCHVISION_NIGHTLY_SHA256}"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DOCKER_USER=debian
@@ -62,7 +63,8 @@ COPY --chown=$DOCKER_USER:$DOCKER_USER ${TORCH_WHEEL} /home/$DOCKER_USER/
 # Install wheels
 RUN set -eux && python3 -m pip install --no-deps "$(basename "$TORCH_WHEEL")" && rm "$(basename "$TORCH_WHEEL")"
 RUN python3 -m pip install --pre torchao==${TORCHAO_NIGHTLY} --index-url https://download.pytorch.org/whl/nightly/cpu --no-deps
-RUN python3 -m pip install --pre torchvision==${TORCHVISION_NIGHTLY} --index-url https://download.pytorch.org/whl/nightly/cpu --no-deps
+RUN python3 -m pip install --no-index --no-deps \
+    "https://download.pytorch.org/whl/nightly/cpu/torchvision-${TORCHVISION_NIGHTLY}%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl#sha256=${TORCHVISION_NIGHTLY_SHA256}"
 
 # Copy examples/tests into image
 COPY --chown=$DOCKER_USER:$DOCKER_USER examples/ /home/$DOCKER_USER/
