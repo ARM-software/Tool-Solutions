@@ -31,6 +31,7 @@ docker buildx \
     --build-arg TORCH_WHEEL=$1 \
     --build-arg TORCHAO_NIGHTLY="${TORCHAO_NIGHTLY}" \
     --build-arg TORCHVISION_NIGHTLY="${TORCHVISION_NIGHTLY}" \
+    --build-arg TORCHVISION_NIGHTLY_SHA256="${TORCHVISION_NIGHTLY_SHA256}" \
     .
 
 [[ $* == *--build-only* ]] && exit 0
